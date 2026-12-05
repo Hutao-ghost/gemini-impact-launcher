@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEMINI 启动！ — Antigravity</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ================= SCENE 1: Google + MAO MAO TECH ================= */
+    #scene-brand {
+      background: #ffffff;
+      z-index: 10;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(-6px);
+    }
+
+    .google-wordmark {
+      display: flex;
+      align-items: baseline;
+      font-family: "Product Sans", "Futura", "Avenir Next", "SF Pro Rounded", -apple-system, sans-serif;
+      font-size: clamp(54px, 7.5vw, 96px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #2f2f2f;
+      line-height: 1;
+    }
+
+    .google-wordmark .cat-o {
+      position: relative;
+      display: inline-block;
+    }
+
+    /* 致敬 miHoYo 的经典猫耳小彩蛋 */
+    .google-wordmark .cat-ears {
+      position: absolute;
+      top: 0.04em;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0.62em;
+      height: 0.26em;
+      pointer-events: none;
+    }
+
+    .brand-tagline {
+      margin-top: 14px;
+      font-size: clamp(11px, 1.35vw, 17px);
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      color: #4a4a4a;
+      text-transform: uppercase;
+      padding-left: 0.34em;
+    }
+
+    /* ================= SCENE 2: Gemini Logo + 健康忠告 ================= */
+    #scene-title {
+      background: #ffffff;
+      z-index: 11;
+    }
+
+    .gemini-emblem {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.4vw, 20px);
+      transform: translateY(-28px);
+    }
+
+    .gemini-star-icon {
+      width: clamp(46px, 6.2vw, 82px);
+      height: clamp(46px, 6.2vw, 82px);
+      filter: drop-shadow(0 0 12px rgba(74, 118, 255, 0.16));
+      animation: starBreath 3.6s ease-in-out infinite;
+    }
+
+    @keyframes starBreath {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.05) rotate(3deg); }
+    }
+
+    .gemini-word {
+      font-family: "Optima", "Didot", "Georgia", "Songti SC", serif;
+      font-size: clamp(54px, 7.6vw, 102px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #2b2b2b;
+      line-height: 1;
+    }
+
+    .health-notice {
+      position: absolute;
+      bottom: clamp(26px, 5.5vh, 54px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 920px;
+      text-align: center;
+      color: #6a6a6a;
+      font-size: clamp(11px, 1.15vw, 14.5px);
+      line-height: 1.85;
+      letter-spacing: 0.03em;
+    }
+
+    /* ================= SCENE 3: 警告：启动前详阅 ================= */
+    #scene-warning {
+      background: #ffffff;
+      z-index: 12;
+      padding: 0 8vw;
+    }
+
+    .warning-box {
+      max-width: 820px;
+      width: 100%;
+      text-align: center;
+      color: #3a3a3a;
+    }
+
+    .warning-title {
+      font-size: clamp(20px, 2.3vw, 30px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #2b2b2b;
+    }
+
+    .warning-divider {
+      margin: clamp(14px, 2.2vh, 24px) auto clamp(18px, 3vh, 32px);
+      width: 100%;
+      max-width: 780px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .warning-text {
+      font-size: clamp(13px, 1.38vw, 17.5px);
+      line-height: 1.95;
+      color: #4f4f4f;
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+
+    .warning-text p + p {
+      margin-top: clamp(16px, 2.6vh, 28px);
+    }
+
+    /* ================= SCENE 4 & 5: 蓝色云海石桥与天理星门 ================= */
+    #scene-gate {
+      background: #061335;
+      z-index: 15;
+      transition: opacity 1.3s ease, background 0.8s ease;
+    }
+
+    #scene-gate.theme-day {
+      background: #60a5fa;
+    }
+
+    .gate-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    .gate-camera {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      transform: scale(1.18) translate3d(0, 1.8%, 0);
+      transition: transform 4.2s cubic-bezier(0.18, 0.72, 0.22, 1);
+      will-change: transform;
+    }
+
+    .gate-camera.arrived {
+      transform: scale(1.03) translate3d(0, 0, 0);
+    }
+
+    .gate-camera.entering {
+      transition: transform 2.5s cubic-bezier(0.45, 0.02, 0.75, 0.25);
+      transform: scale(1.36) translate3d(0, -1.5%, 0);
+    }
+
+    .gate-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    #gate-closed {
+      background-image:
+        url('../assets/celestial_gate_closed.jpg'),
+        radial-gradient(ellipse at 50% 42%, #1d4ed8 0%, #0b2466 48%, #040d26 100%);
+      opacity: 1;
+      transition: opacity 1.1s ease, background-image 0.6s ease;
+    }
+
+    #gate-open {
+      background-image:
+        url('../assets/celestial_gate_open.jpg'),
+        radial-gradient(circle at 50% 50%, #ffffff 0%, #93c5fd 35%, #1e3a8a 75%, #040d26 100%);
+      opacity: 0;
+      transition: opacity 0.9s ease-in, background-image 0.6s ease;
+    }
+
+    #scene-gate.theme-day #gate-closed {
+      background-image:
+        url('../assets/celestial_gate_day_closed.jpg'),
+        radial-gradient(ellipse at 50% 35%, #bae6fd 0%, #60a5fa 50%, #2563eb 100%);
+    }
+
+    #scene-gate.theme-day #gate-open {
+      background-image:
+        url('../assets/celestial_gate_day_open.jpg'),
+        radial-gradient(circle at 50% 50%, #ffffff 0%, #fef08a 35%, #60a5fa 75%, #2563eb 100%);
+    }
+
+    #scene-gate.theme-day .gate-glow {
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.98) 0%, rgba(254, 240, 138, 0.82) 32%, rgba(125, 211, 252, 0.35) 62%, transparent 78%);
+    }
+
+    #gate-open.visible {
+      opacity: 1;
+    }
+
+    /* 动态云海氛围光 + 门内圣光 */
+    .gate-glow {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 26vw;
+      height: 44vh;
+      transform: translate(-50%, -50%) scale(0.6);
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.98) 0%, rgba(165, 216, 255, 0.8) 32%, rgba(129, 140, 248, 0.3) 62%, transparent 78%);
+      filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.1s ease-in, transform 1.6s cubic-bezier(0.22, 0.8, 0.36, 1);
+    }
+
+    .gate-glow.burst {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(4.8);
+    }
+
+    #particles-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* 原神登录界面经典 UI 覆盖层 */
+    .gate-ui {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .gate-ui.visible {
+      opacity: 1;
+    }
+
+    .gate-ui.hiding {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    /* 右上角 AI+ 碳基适龄提示 */
+    .cadpa-badge {
+      position: absolute;
+      top: clamp(16px, 2.6vh, 28px);
+      right: clamp(18px, 2.4vw, 34px);
+      width: 58px;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+      border: 2px solid #ffffff;
+      text-align: center;
+      pointer-events: auto;
+    }
+
+    .cadpa-top {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 6px 2px 4px;
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .cadpa-mid {
+      background: #1e40af;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 0;
+    }
+
+    .cadpa-bot {
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 0;
+      letter-spacing: 0.02em;
+    }
+
+    /* 左下角电源退出按钮 & 版本号 */
+    .corner-bl {
+      position: absolute;
+      left: clamp(18px, 2.4vw, 34px);
+      bottom: clamp(14px, 2.2vh, 24px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .round-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #2b303a;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .round-btn:hover {
+      transform: scale(1.09);
+      background: #ffffff;
+      box-shadow: 0 0 18px rgba(147, 197, 253, 0.75);
+    }
+
+    .round-btn:active {
+      transform: scale(0.95);
+    }
+
+    .version-tag {
+      font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.76);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      letter-spacing: 0.02em;
+    }
+
+    /* 右下角三枚圆形按钮 */
+    .corner-br {
+      position: absolute;
+      right: clamp(18px, 2.4vw, 34px);
+      bottom: clamp(46px, 7.2vh, 72px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      pointer-events: auto;
+    }
+
+    /* 底部经典“点击进入”半透明长条 */
+    .click-enter-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(16px, 2.8vh, 30px);
+      height: clamp(36px, 4.6vh, 46px);
+      background: linear-gradient(90deg, rgba(10, 18, 38, 0) 0%, rgba(12, 22, 46, 0.56) 22%, rgba(12, 22, 46, 0.62) 50%, rgba(12, 22, 46, 0.56) 78%, rgba(10, 18, 38, 0) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .click-enter-bar.ready {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .click-enter-text {
+      color: #f8fafc;
+      font-size: clamp(15px, 1.55vw, 20px);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      text-shadow: 0 0 14px rgba(147, 197, 253, 0.85), 0 1px 4px rgba(0, 0, 0, 0.6);
+      animation: pulseText 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.96; }
+      50% { opacity: 0.52; }
+    }
+
+    /* 猫猫彩蛋浮窗 */
+    #maomao-popover {
+      position: absolute;
+      right: clamp(72px, 6.5vw, 96px);
+      bottom: clamp(46px, 7.2vh, 72px);
+      width: 248px;
+      background: rgba(15, 23, 52, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(165, 180, 252, 0.42);
+      border-radius: 16px;
+      padding: 14px;
+      color: #f1f5f9;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      z-index: 20;
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    #maomao-popover.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    #maomao-popover img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      object-position: center 12%;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    #maomao-popover .maomao-caption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #e0e7ff;
+      text-align: center;
+    }
+
+    /* ================= 爆发纯白转场层 ================= */
+    #white-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      z-index: 25;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #white-flash.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ================= SCENE 6: 七大化学元素加载条 ================= */
+    #scene-loading {
+      background: #ffffff;
+      z-index: 30;
+    }
+
+    .elements-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .elements-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.8vw, 24px);
+    }
+
+    .elements-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.8vw, 24px);
+    }
+
+    .elements-row.filled {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 100% 0 0);
+      will-change: clip-path;
+    }
+
+    .el-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: clamp(32px, 3.6vw, 46px);
+    }
+
+    .el-item svg {
+      width: clamp(28px, 3.2vw, 42px);
+      height: clamp(28px, 3.2vw, 42px);
+    }
+
+    .el-symbol {
+      font-family: "SF Mono", "Optima", sans-serif;
+      font-size: clamp(9px, 0.9vw, 11px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .elements-row.base svg { fill: #ececec; stroke: #ececec; }
+    .elements-row.base .el-symbol { color: #e2e2e2; }
+
+    .elements-row.filled svg { fill: #5e5e5e; stroke: #5e5e5e; }
+    .elements-row.filled .el-symbol { color: #666666; }
+
+    .loading-tip {
+      position: absolute;
+      bottom: clamp(28px, 5vh, 48px);
+      font-size: clamp(12px, 1.15vw, 14px);
+      color: #8c8c8c;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    /* ================= 浏览器预览结束界面（非 App 模式） ================= */
+    #scene-done {
+      background: #ffffff;
+      z-index: 35;
+      gap: 18px;
+    }
+
+    .done-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 14%;
+      border: 3px solid #6366f1;
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.25);
+    }
+
+    .done-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1f2937;
+      letter-spacing: 0.06em;
+    }
+
+    .done-sub {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .replay-btn {
+      margin-top: 8px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .replay-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(79, 70, 229, 0.42);
+    }
+
+    /* 右上角极淡跳过提示 */
+    #skip-hint {
+      position: fixed;
+      top: 14px;
+      left: 18px;
+      z-index: 50;
+      font-size: 11.5px;
+      color: rgba(120, 120, 120, 0.45);
+      letter-spacing: 0.06em;
+      pointer-events: none;
+      transition: color 0.5s ease, opacity 0.4s ease;
+    }
+
+    #skip-hint.on-dark {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    /* 浏览器自动播放音频解锁轻提示 */
+    #audio-unlock {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 60;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.72);
+      color: #f8fafc;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="skip-hint">ESC 跳过</div>
+    <div id="audio-unlock">🔊 点击开启原版 BGM</div>
+
+    <!-- 第 1 幕：Google + MAO MAO TECH SAVE THE WORLD -->
+    <section id="scene-brand" class="scene">
+      <div class="brand-lockup">
+        <div class="google-wordmark" aria-label="Google">
+          <span>G</span><span class="cat-o">o<svg class="cat-ears" viewBox="0 0 40 16" fill="#2f2f2f"><polygon points="5,15 10,2 17,13"/><polygon points="35,15 30,2 23,13"/></svg></span><span>o</span><span>g</span><span>l</span><span>e</span>
+        </div>
+        <div class="brand-tagline">MAO MAO TECH SAVE THE WORLD</div>
+      </div>
+    </section>
+
+    <!-- 第 2 幕：Gemini + 健康写代码忠告 -->
+    <section id="scene-title" class="scene">
+      <div class="gemini-emblem">
+        <svg class="gemini-star-icon" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="gemGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2b2b2b" />
+              <stop offset="55%" stop-color="#3b3b4f" />
+              <stop offset="100%" stop-color="#222222" />
+            </linearGradient>
+          </defs>
+          <path d="M32 2 C34.8 19.5 44.5 29.2 62 32 C44.5 34.8 34.8 44.5 32 62 C29.2 44.5 19.5 34.8 2 32 C19.5 29.2 29.2 19.5 32 2 Z" fill="url(#gemGrad)" />
+        </svg>
+        <div class="gemini-word">Gemini</div>
+      </div>
+
+      <div class="health-notice">
+        <div>抵制不良代码，拒绝复制粘贴，注意代码审查，谨防幻觉上当。适度提问益脑，沉迷调参伤身，合理安排 Token，享受健康生活。</div>
+        <div>审批文号：谷新出审[2026]404号　ISBN 978-0-000-GEMINI-0　出版单位：硅谷猫猫电子音像出版社有限公司</div>
+        <div>著作权人：Google Antigravity 摸鱼科技有限公司</div>
+        <div>本系统积极履行《大语言模型防幻觉与护肝自律公约》</div>
+      </div>
+    </section>
+
+    <!-- 第 3 幕：警告：启动前详阅 -->
+    <section id="scene-warning" class="scene">
+      <div class="warning-box">
+        <h1 class="warning-title">警告：启动前详阅</h1>
+        <div class="warning-divider">
+          <svg viewBox="0 0 600 14" width="100%" height="14" preserveAspectRatio="none">
+            <line x1="10" y1="7" x2="282" y2="7" stroke="#d4d4d4" stroke-width="1" />
+            <line x1="318" y1="7" x2="590" y2="7" stroke="#d4d4d4" stroke-width="1" />
+            <polygon points="300,1 307,7 300,13 293,7" fill="none" stroke="#c8c8c8" stroke-width="1.2" />
+            <polygon points="300,4 303,7 300,10 297,7" fill="#d0d0d0" />
+            <circle cx="10" cy="7" r="2" fill="#d8d8d8" />
+            <circle cx="590" cy="7" r="2" fill="#d8d8d8" />
+          </svg>
+        </div>
+        <div class="warning-text">
+          <p>
+            有极少数开发者在深夜关灯启动本程序时，可能会被开场纯白画面短暂闪瞎，这些视觉影像包括但不限于满屏白光、优雅的四芒星或凌晨三点依然报错的终端。在长期使用 AI 编程时，部分用户可能会出现 Token 焦虑、反复重构或对模型产生猫猫滤镜等症状。如果您或您的键盘已有过劳史，请在使用前先倒一杯温水。如果您在写代码时出现眼睛干涩、需求反复变更、偏头痛或对着 Bug 陷入沉思等情况，请立即保存代码并起身摸鱼。
+          </p>
+          <p>
+            除上述症状外，当您感到灵感枯竭、怀疑人生、或者模型突然开始一本正经地胡说八道时，请保持微笑并重新描述 Prompt。若症状仍没有减退，请立即寻求一只可爱 Gemini 猫猫的治愈。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 4 & 5 幕：蓝色云海石桥与天理星门 -->
+    <section id="scene-gate" class="scene">
+      <div class="gate-viewport" id="gate-viewport">
+        <div class="gate-camera" id="gate-camera">
+          <div class="gate-layer" id="gate-closed"></div>
+          <div class="gate-layer" id="gate-open"></div>
+          <div class="gate-glow" id="gate-glow"></div>
+        </div>
+        <canvas id="particles-canvas"></canvas>
+      </div>
+
+      <div class="gate-ui" id="gate-ui">
+        <!-- 右上角 AI+ 适龄提示 -->
+        <div class="cadpa-badge" title="碳基与硅基全年龄友好">
+          <div class="cadpa-top">AI+</div>
+          <div class="cadpa-mid">GEMINI</div>
+          <div class="cadpa-bot">碳基适龄</div>
+        </div>
+
+        <!-- 左下角退出 & 版本号 -->
+        <div class="corner-bl">
+          <button class="round-btn" id="btn-quit" title="退出启动器">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <path d="M12 2v9" />
+              <path d="M6.4 5.6a8 8 0 1 0 11.2 0" />
+            </svg>
+          </button>
+          <div class="version-tag">AGYRELMac4.0.0_Gemini_Neon_MaoMao</div>
+        </div>
+
+        <!-- 右下角功能圆钮（昼夜切换 / 猫猫 / 静音 / 跳过） -->
+        <div class="corner-br">
+          <button class="round-btn" id="btn-theme" title="切换昼夜模式（晴空欢快 / 月夜空灵）">
+            <svg id="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button class="round-btn" id="btn-maomao" title="查看 Gemini 猫猫">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 11V5l4 3h8l4-3v6a8 8 0 0 1-16 0z" />
+              <circle cx="9.5" cy="12" r="1" fill="currentColor" />
+              <circle cx="14.5" cy="12" r="1" fill="currentColor" />
+              <path d="M10.5 15c.5.5 2.5.5 3 0" />
+            </svg>
+          </button>
+          <button class="round-btn" id="btn-mute" title="静音 / 开启声音">
+            <svg id="icon-sound-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />
+            </svg>
+            <svg id="icon-sound-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+          <button class="round-btn" id="btn-skip" title="直接启动 Antigravity">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 猫猫小弹窗彩蛋 -->
+        <div id="maomao-popover">
+          <img src="../assets/极其极其极其可爱gemini.png" alt="Gemini 猫猫" />
+          <div class="maomao-caption">喵~ 准备好点击进入 Antigravity 了吗？</div>
+        </div>
+
+        <!-- 底部经典“点击进入” -->
+        <div class="click-enter-bar" id="click-enter-bar">
+          <div class="click-enter-text">点击进入</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 推门圣光白屏层 -->
+    <div id="white-flash"></div>
+
+    <!-- 第 6 幕：Gemini 七大化学元素加载条 -->
+    <section id="scene-loading" class="scene">
+      <div class="elements-wrapper">
+        <div class="elements-track">
+          <div class="elements-row base" id="elements-base"></div>
+          <div class="elements-row filled" id="elements-filled"></div>
+        </div>
+      </div>
+      <div class="loading-tip" id="loading-tip">正在同步反重力场与多模态星轨...</div>
+    </section>
+
+    <!-- 浏览器预览结束页 -->
+    <section id="scene-done" class="scene">
+      <img class="done-avatar" src="../assets/极其极其极其可爱gemini.png" alt="Gemini" />
+      <div class="done-title">GEMINI 启动！</div>
+      <div class="done-sub">（在 macOS 启动器 App 中，此刻已无缝切入 Antigravity 主窗口）</div>
+      <button class="replay-btn" id="btn-replay">再看一遍开场动画</button>
+    </section>
+  </div>
+
+  <!-- 原版音频（白天欢快版 / 夜间空灵版 / 开门圣光音效） -->
+  <audio id="audio-bgm-day" src="../assets/bgm_day.mp3" loop preload="auto"></audio>
+  <audio id="audio-bgm-night" src="../assets/bgm_gate.mp3" loop preload="auto"></audio>
+  <audio id="audio-door" src="../assets/sfx_door_open.mp3" preload="auto"></audio>
+
+  <script>
+    (() => {
+      const isNativeLauncher = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.launcher);
+
+      function postNative(action) {
+        if (isNativeLauncher) {
+          try { window.webkit.messageHandlers.launcher.postMessage(action); } catch (_) {}
+        }
+      }
+
+      // ================= 七大 Gemini 化学元素图腾 SVG =================
+      // Ne (Neon), Ar (Argon), C (Carbon), O (Oxygen), H (Hydrogen), He (Helium/Antigravity), Xe (Xenon)
+      const ELEMENTS = [
+        {
+          symbol: 'Ne',
+          name: 'Neon',
+          svg: `<svg viewBox="0 0 48 48"><path stroke="none" d="M24 3 C26.2 15.5 32.5 21.8 45 24 C32.5 26.2 26.2 32.5 24 45 C21.8 32.5 15.5 26.2 3 24 C15.5 21.8 21.8 15.5 24 3 Z"/><circle cx="24" cy="24" r="14" fill="none" stroke-width="2.2" stroke-dasharray="6 5"/></svg>`
+        },
+        {
+          symbol: 'Ar',
+          name: 'Argon',
+          svg: `<svg viewBox="0 0 48 48"><polygon fill="none" stroke-width="2.8" points="24,4 38,10 44,24 38,38 24,44 10,38 4,24 10,10"/><polygon stroke="none" points="24,13 33,24 24,35 15,24"/></svg>`
+        },
+        {
+          symbol: 'C',
+          name: 'Carbon',
+          svg: `<svg viewBox="0 0 48 48"><polygon fill="none" stroke-width="2.8" points="24,5 40,14.5 40,33.5 24,43 8,33.5 8,14.5"/><polygon fill="none" stroke-width="2" points="24,13 33,18.5 33,29.5 24,35 15,29.5 15,18.5"/><circle cx="24" cy="24" r="3.8" stroke="none"/></svg>`
+        },
+        {
+          symbol: 'O',
+          name: 'Oxygen',
+          svg: `<svg viewBox="0 0 48 48"><path fill="none" stroke-width="3" stroke-linecap="round" d="M24 7 A17 17 0 1 1 10 33.5"/><path fill="none" stroke-width="2.8" stroke-linecap="round" d="M24 41 A17 17 0 0 1 38 14.5"/><path stroke="none" d="M24 15 C28 19 30 22.5 30 26 A6 6 0 0 1 18 26 C18 22.5 20 19 24 15 Z"/></svg>`
+        },
+        {
+          symbol: 'H',
+          name: 'Hydrogen',
+          svg: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke-width="2.4"/><path stroke="none" d="M24 14 C25.6 20 28 22.4 34 24 C28 25.6 25.6 28 24 34 C22.4 28 20 25.6 14 24 C20 22.4 22.4 20 24 14 Z"/><circle cx="35.3" cy="12.7" r="3.8" stroke="none"/></svg>`
+        },
+        {
+          symbol: 'He',
+          name: 'Helium',
+          svg: `<svg viewBox="0 0 48 48"><path stroke="none" d="M24 5 L34 22 L28 22 L24 15 L20 22 L14 22 Z"/><path fill="none" stroke-width="2.6" stroke-linecap="round" d="M9 28 Q24 18 39 28"/><path fill="none" stroke-width="2.4" stroke-linecap="round" d="M13 35 Q24 27 35 35"/><circle cx="24" cy="39" r="3.2" stroke="none"/></svg>`
+        },
+        {
+          symbol: 'Xe',
+          name: 'Xenon',
+          svg: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6" stroke="none"/><path fill="none" stroke-width="2.4" stroke-linecap="round" d="M24 4v10 M24 34v10 M4 24h10 M34 24h10 M10 10l7 7 M31 31l7 7 M38 10l-7 7 M17 31l-7 7"/></svg>`
+        }
+      ];
+
+      function renderElements(container) {
+        container.innerHTML = ELEMENTS.map(el => `
+          <div class="el-item" title="${el.name} (${el.symbol})">
+            ${el.svg}
+            <span class="el-symbol">${el.symbol}</span>
+          </div>
+        `).join('');
+      }
+
+      renderElements(document.getElementById('elements-base'));
+      renderElements(document.getElementById('elements-filled'));
+
+      // ================= DOM 引用 =================
+      const sceneBrand = document.getElementById('scene-brand');
+      const sceneTitle = document.getElementById('scene-title');
+      const sceneWarning = document.getElementById('scene-warning');
+      const sceneGate = document.getElementById('scene-gate');
+      const sceneLoading = document.getElementById('scene-loading');
+      const sceneDone = document.getElementById('scene-done');
+
+      const gateCamera = document.getElementById('gate-camera');
+      const gateOpen = document.getElementById('gate-open');
+      const gateGlow = document.getElementById('gate-glow');
+      const gateUi = document.getElementById('gate-ui');
+      const clickEnterBar = document.getElementById('click-enter-bar');
+      const whiteFlash = document.getElementById('white-flash');
+      const elementsFilled = document.getElementById('elements-filled');
+      const loadingTip = document.getElementById('loading-tip');
+      const skipHint = document.getElementById('skip-hint');
+      const audioUnlock = document.getElementById('audio-unlock');
+      const maomaoPopover = document.getElementById('maomao-popover');
+
+      const audioBgmDay = document.getElementById('audio-bgm-day');
+      const audioBgmNight = document.getElementById('audio-bgm-night');
+      const audioDoor = document.getElementById('audio-door');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+
+      // 按系统本地时间自动决定昼夜主题（06:00 - 18:59 为白天晴空欢快版，19:00 - 05:59 为夜间月夜柔和版）
+      const currentHour = new Date().getHours();
+      let isDayMode = currentHour >= 6 && currentHour < 19;
+
+      function getActiveBgm() {
+        return isDayMode ? audioBgmDay : audioBgmNight;
+      }
+
+      function getInactiveBgm() {
+        return isDayMode ? audioBgmNight : audioBgmDay;
+      }
+
+      function applyDayNightTheme(switchAudio = false) {
+        sceneGate.classList.toggle('theme-day', isDayMode);
+        // 显示当前模式图标：白天显示太阳，夜晚显示月亮
+        iconSun.style.display = isDayMode ? 'block' : 'none';
+        iconMoon.style.display = isDayMode ? 'none' : 'block';
+        initParticles();
+        if (switchAudio && !hasEnteredGate) {
+          const prev = getInactiveBgm();
+          fadeAudio(prev, 0, 380, true);
+          if (!isMuted) {
+            startBgm();
+          }
+        }
+      }
+
+      let isMuted = false;
+      let canEnterGate = false;
+      let hasEnteredGate = false;
+      let timers = [];
+      let loadingRaf = null;
+      let particleRaf = null;
+
+      function addTimer(fn, ms) {
+        const id = setTimeout(fn, ms);
+        timers.push(id);
+        return id;
+      }
+
+      function clearAllTimers() {
+        timers.forEach(clearTimeout);
+        timers = [];
+        if (loadingRaf) cancelAnimationFrame(loadingRaf);
+        loadingRaf = null;
+      }
+
+      function showOnly(target) {
+        [sceneBrand, sceneTitle, sceneWarning, sceneGate, sceneLoading, sceneDone].forEach(s => {
+          s.classList.toggle('active', s === target);
+        });
+      }
+
+      // ================= 音频控制 =================
+      function fadeAudio(audio, toVolume, durationMs, stopAfter = false) {
+        const startVol = audio.volume;
+        const startTime = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / durationMs);
+          audio.volume = Math.max(0, Math.min(1, startVol + (toVolume - startVol) * t));
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else if (stopAfter) {
+            audio.pause();
+            audio.currentTime = 0;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function startBgm(fastIn = false) {
+        if (isMuted) return;
+        const activeBgm = getActiveBgm();
+        const inactiveBgm = getInactiveBgm();
+        inactiveBgm.pause();
+        inactiveBgm.currentTime = 0;
+
+        activeBgm.currentTime = 0;
+        activeBgm.volume = fastIn ? 0.12 : 0.01;
+        const p = activeBgm.play();
+        if (p && p.then) {
+          p.then(() => {
+            audioUnlock.style.display = 'none';
+            fadeAudio(activeBgm, 0.78, fastIn ? 180 : 1000);
+          }).catch(() => {
+            audioUnlock.style.display = 'flex';
+          });
+        }
+      }
+
+      audioUnlock.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startBgm();
+      });
+
+      // ================= Canvas 蓝紫星尘与流动云雾 =================
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let mouseX = 0, mouseY = 0;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth * devicePixelRatio;
+        canvas.height = window.innerHeight * devicePixelRatio;
+        ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = 78;
+        for (let i = 0; i < count; i++) {
+          const dayColor = Math.random() > 0.4 ? '255, 250, 220' : '186, 230, 253';
+          const nightColor = Math.random() > 0.35 ? '165, 220, 255' : '196, 181, 253';
+          particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: 0.9 + Math.random() * 2.4,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: -0.18 - Math.random() * 0.45,
+            alpha: 0.25 + Math.random() * 0.65,
+            phase: Math.random() * Math.PI * 2,
+            color: isDayMode ? dayColor : nightColor
+          });
+        }
+      }
+
+      function renderParticles(now) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // 底部柔和流动云雾光晕（昼夜自适应）
+        const drift = Math.sin(now * 0.00045) * 45;
+        const grad = ctx.createRadialGradient(w * 0.5 + drift, h * 0.95, 20, w * 0.5 + drift, h * 0.95, w * 0.65);
+        if (isDayMode) {
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0.30)');
+          grad.addColorStop(0.5, 'rgba(186, 230, 253, 0.14)');
+          grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(96, 165, 250, 0.22)');
+          grad.addColorStop(0.5, 'rgba(59, 130, 246, 0.08)');
+          grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, h * 0.45, w, h * 0.55);
+
+        // 发光星尘
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+
+          const twinkle = 0.55 + 0.45 * Math.sin(now * 0.0022 + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, ${(p.alpha * twinkle).toFixed(3)})`;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = `rgba(${p.color}, 0.85)`;
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+
+        // 鼠标 2.5D 轻视差（仅在到达门前待机时生效）
+        if (canEnterGate && !hasEnteredGate) {
+          const tx = -mouseX * 1.1;
+          const ty = -mouseY * 0.8;
+          gateCamera.style.transition = 'transform 0.35s ease-out';
+          gateCamera.style.transform = `scale(1.035) translate3d(${tx}%, ${ty}%, 0)`;
+        }
+
+        particleRaf = requestAnimationFrame(renderParticles);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      resizeCanvas();
+      initParticles();
+
+      // ================= 主流程编排 =================
+      const TIPS = [
+        '正在唤醒 Gemini 猫猫神经元...',
+        '正在校准 Ne · Ar · C · O · H · He · Xe 元素共鸣...',
+        '正在解除地球重力，切入 Antigravity 工作区...'
+      ];
+
+      function runSequence() {
+        clearAllTimers();
+        canEnterGate = false;
+        hasEnteredGate = false;
+
+        // 重置状态
+        audioBgmDay.pause(); audioBgmDay.currentTime = 0;
+        audioBgmNight.pause(); audioBgmNight.currentTime = 0;
+        audioDoor.pause(); audioDoor.currentTime = 0;
+        applyDayNightTheme(false);
+        audioUnlock.style.display = 'none';
+        maomaoPopover.classList.remove('show');
+        whiteFlash.classList.remove('active');
+        gateUi.classList.remove('visible', 'hiding');
+        clickEnterBar.classList.remove('ready');
+        gateOpen.classList.remove('visible');
+        gateGlow.classList.remove('burst');
+        gateCamera.classList.remove('arrived', 'entering');
+        gateCamera.style.transition = '';
+        gateCamera.style.transform = '';
+        elementsFilled.style.clipPath = 'inset(0 100% 0 0)';
+        skipHint.classList.remove('on-dark');
+
+        showOnly(null);
+
+        // 0.0s - 3.3s: 经典满屏纯白开局！0.45s 时强劲 BGM 瞬间响起
+        addTimer(() => {
+          startBgm(isDayMode);
+        }, 450);
+
+        // 3.3s: 第 1 幕 Google + MAO MAO TECH
+        addTimer(() => showOnly(sceneBrand), 3300);
+
+        // 6.2s: 淡出过渡
+        addTimer(() => showOnly(null), 6200);
+
+        // 6.8s: 第 2 幕 Gemini + 健康写代码忠告
+        addTimer(() => showOnly(sceneTitle), 6800);
+
+        // 10.1s: 淡出过渡
+        addTimer(() => showOnly(null), 10100);
+
+        // 10.7s: 第 3 幕 警告：启动前详阅（正好踩在音乐 12s-15s 的蓄力低谷）
+        addTimer(() => showOnly(sceneWarning), 10700);
+
+        // 14.5s: 警告淡出，蓄力迎接最高潮！
+        addTimer(() => showOnly(null), 14500);
+
+        // 15.45s（对应 BGM 第 15.0s 最高潮爆发点！）：轰然转场，云海石桥与天理星门现身！
+        addTimer(() => {
+          showOnly(sceneGate);
+          skipHint.classList.add('on-dark');
+          if (getActiveBgm().paused && !isMuted) startBgm(false);
+          if (!particleRaf) particleRaf = requestAnimationFrame(renderParticles);
+
+          // 触发镜头沿石桥向前推进
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              gateCamera.classList.add('arrived');
+            });
+          });
+
+          // 稍微延迟后显示四角 UI
+          addTimer(() => {
+            gateUi.classList.add('visible');
+          }, 900);
+
+          // 镜头到位后显示“点击进入”
+          addTimer(() => {
+            canEnterGate = true;
+            clickEnterBar.classList.add('ready');
+          }, 2700);
+        }, 15450);
+      }
+
+      // ================= 点击进入：开门 + 圣光 + 七元素加载 =================
+      function triggerEnterGate() {
+        if (!canEnterGate || hasEnteredGate) return;
+        hasEnteredGate = true;
+        maomaoPopover.classList.remove('show');
+        gateUi.classList.add('hiding');
+
+        // 切换音效：BGM 淡出 + 播原版开门轰鸣圣光音效
+        fadeAudio(audioBgmDay, 0, 500, true);
+        fadeAudio(audioBgmNight, 0, 500, true);
+        if (!isMuted) {
+          audioDoor.currentTime = 0;
+          audioDoor.volume = 0.85;
+          audioDoor.play().catch(() => {});
+        }
+
+        // 镜头冲入星门 + 星门洞开 + 圣光炸开
+        gateCamera.style.transition = '';
+        gateCamera.style.transform = '';
+        gateCamera.classList.add('entering');
+        gateOpen.classList.add('visible');
+        gateGlow.classList.add('burst');
+
+        // 1.05s 纯白圣光完全覆盖屏幕
+        addTimer(() => {
+          whiteFlash.classList.add('active');
+          skipHint.classList.remove('on-dark');
+        }, 1050);
+
+        // 2.25s 进入第 6 幕：七大化学元素加载条
+        addTimer(() => {
+          if (particleRaf) {
+            cancelAnimationFrame(particleRaf);
+            particleRaf = null;
+          }
+          showOnly(sceneLoading);
+          whiteFlash.classList.remove('active');
+          runElementLoading();
+        }, 2250);
+      }
+
+      function runElementLoading() {
+        const duration = 3400; // 3.4 秒丝滑填满 7 大化学元素
+        const start = performance.now();
+        let didPrelaunch = false;
+
+        function step(now) {
+          const elapsed = now - start;
+          let raw = Math.min(1, elapsed / duration);
+          // 模拟真实加载的轻微停顿与加速节奏（原版原神精髓！）
+          let progress;
+          if (raw < 0.35) {
+            progress = raw * 1.18;
+          } else if (raw < 0.58) {
+            progress = 0.413 + (raw - 0.35) * 0.55;
+          } else if (raw < 0.85) {
+            progress = 0.54 + (raw - 0.58) * 1.25;
+          } else {
+            progress = 0.8775 + (raw - 0.85) * 0.82;
+          }
+          progress = Math.min(1, progress);
+
+          // 加载到 88% 时仅在 Antigravity 尚未运行时悄悄预热，绝不抢当前加载画面焦点
+          if (!didPrelaunch && progress >= 0.88) {
+            didPrelaunch = true;
+            postNative('launch');
+          }
+
+          const rightInset = ((1 - progress) * 100).toFixed(2);
+          elementsFilled.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+
+          if (progress < 0.35) loadingTip.textContent = TIPS[0];
+          else if (progress < 0.72) loadingTip.textContent = TIPS[1];
+          else loadingTip.textContent = TIPS[2];
+
+          if (raw < 1) {
+            loadingRaf = requestAnimationFrame(step);
+          } else {
+            elementsFilled.style.clipPath = 'inset(0 0% 0 0)';
+            addTimer(() => {
+              if (isNativeLauncher) {
+                postNative('finish');
+              } else {
+                showOnly(sceneDone);
+              }
+            }, 420);
+          }
+        }
+        loadingRaf = requestAnimationFrame(step);
+      }
+
+      function skipToLaunch() {
+        clearAllTimers();
+        audioBgmDay.pause();
+        audioBgmNight.pause();
+        audioDoor.pause();
+        if (isNativeLauncher) {
+          postNative('launchAndFinish');
+        } else {
+          showOnly(sceneDone);
+        }
+      }
+
+      // ================= 交互绑定 =================
+      // 点击星门场景任意空白处或“点击进入”条均可触发进入
+      document.getElementById('gate-viewport').addEventListener('click', () => {
+        if (maomaoPopover.classList.contains('show')) {
+          maomaoPopover.classList.remove('show');
+          return;
+        }
+        triggerEnterGate();
+      });
+
+      clickEnterBar.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerEnterGate();
+      });
+
+      document.getElementById('btn-theme').addEventListener('click', (e) => {
+        e.stopPropagation();
+        isDayMode = !isDayMode;
+        applyDayNightTheme(true);
+      });
+
+      document.getElementById('btn-maomao').addEventListener('click', (e) => {
+        e.stopPropagation();
+        maomaoPopover.classList.toggle('show');
+      });
+
+      document.getElementById('btn-mute').addEventListener('click', (e) => {
+        e.stopPropagation();
+        isMuted = !isMuted;
+        document.getElementById('icon-sound-on').style.display = isMuted ? 'none' : 'block';
+        document.getElementById('icon-sound-off').style.display = isMuted ? 'block' : 'none';
+        audioBgmDay.muted = isMuted;
+        audioBgmNight.muted = isMuted;
+        audioDoor.muted = isMuted;
+        if (!isMuted && !hasEnteredGate && getActiveBgm().paused) {
+          startBgm();
+        }
+      });
+
+      document.getElementById('btn-skip').addEventListener('click', (e) => {
+        e.stopPropagation();
+        skipToLaunch();
+      });
+
+      document.getElementById('btn-quit').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isNativeLauncher) {
+          postNative('quit');
+        } else {
+          skipToLaunch();
+        }
+      });
+
+      document.getElementById('btn-replay').addEventListener('click', () => {
+        runSequence();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          skipToLaunch();
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          if (canEnterGate && !hasEnteredGate) {
+            e.preventDefault();
+            triggerEnterGate();
+          } else if (e.key === ' ') {
+            e.preventDefault();
+            skipToLaunch();
+          }
+        }
+      });
+
+      // 启动！
+      runSequence();
+    })();
+  </script>
+</body>
+</html>

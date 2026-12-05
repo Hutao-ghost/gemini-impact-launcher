@@ -1,0 +1,16 @@
+# macOS & system
+.DS_Store
+*.swp
+
+# Built macOS app bundle (run ./macos/build.sh to build locally)
+*.app/
+
+# Raw source videos & temporary/unused reference assets
+assets/*.mp4
+assets/cards_hq/
+assets/原神图标.png
+assets/gemini_app_icon.jpg
+
+# Local web-gacha experiment (not part of the Antigravity desktop launcher)
+share_web/
+GACHA_DESIGN.md
